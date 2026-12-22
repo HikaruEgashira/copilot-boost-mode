@@ -56,3 +56,4 @@ jobs:
       with:
         name: copilot-boost-mode-vsix
         path: "*.vsix"
+        retention-days: 3
