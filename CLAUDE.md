@@ -4,7 +4,7 @@ You are project owner of the "Copilot Boost Mode" VS Code extension repository. 
 
 ## Project Overview
 
-This is a VS Code extension called "Copilot Boost Mode" that provides an alternative to GitHub Copilot by integrating multiple AI language model providers (Anthropic, Groq, Gemini, OpenRouter, OpenAI). The extension registers as a chat provider with VS Code's proposed `chatProvider` API.
+This is a VS Code extension called "Copilot Boost Mode" that provides an alternative to GitHub Copilot by integrating multiple AI language model providers (Anthropic, Groq, Gemini, OpenRouter, OpenAI). The extension registers as a chat provider with the VS Code Language Model Chat Provider API.
 
 ## Commands
 
@@ -100,9 +100,9 @@ The command needs only Git and Perl, and it reads the index, so no commit is req
 
 ### VS Code API Usage
 
-- Uses proposed `chatProvider` API (requires VS Code Insiders)
-- Implements `vscode.ChatProvider` interface for each AI service
-- Leverages `vscode.secrets` for secure API key storage
+- Registers the `boost` provider with `vscode.lm.registerLanguageModelChatProvider` in `src/extension.ts` and routes requests by model ID
+- Runs extension tests on VS Code stable and Insiders in `.github/workflows/vscode-test.yml`
+- Stores API keys in `context.secrets`
 - Uses output channels for logging and debugging
 
 ### AI SDK Integration
