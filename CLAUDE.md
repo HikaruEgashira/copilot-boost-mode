@@ -138,7 +138,7 @@ Each provider uses the Vercel AI SDK with specific adapters:
 - All API keys stored in VS Code secrets API
 - Input validation and sanitization
 - Error messages don't leak sensitive information
-- Regular security audits via `bun audit` and `bun audit`
+- Regular security audits via `bun audit`
 
 #### CI/CD Pipeline
 - Automated quality checks on every PR
