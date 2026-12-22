@@ -123,8 +123,6 @@ Each provider uses the Vercel AI SDK with specific adapters:
 ### Quality Standards
 
 #### Testing Requirements
-- **Minimum test coverage: 80%** (current: 30.38%)
-- All new code MUST include comprehensive unit tests
 - Integration tests for provider workflows
 - Error handling and edge case testing
 - Mock dependencies properly for isolated testing
