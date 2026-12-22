@@ -64,3 +64,4 @@ jobs:
         path: |
           test-results/
           coverage/
+        retention-days: 3
