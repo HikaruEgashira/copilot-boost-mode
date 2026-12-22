@@ -83,6 +83,10 @@ const mockVscode = {
     Assistant: 2,
     System: 0
   },
+  LanguageModelChatToolMode: {
+    Auto: 1,
+    Required: 2
+  },
   Progress: class {},
   CancellationToken: class {},
   ChatResponseFragment2: class {}
