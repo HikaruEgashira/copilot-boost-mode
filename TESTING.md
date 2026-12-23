@@ -94,7 +94,7 @@ The VS Code integration tests use:
 - `mocha` as the test framework for VS Code tests
 - Separate TypeScript configuration (`tsconfig.test.json`)
 - Test files located in `tests/e2e/` alongside other test categories
-- VS Code Insiders, because the extension relies on the proposed `chatProvider` API
+- VS Code Stable and Insiders in CI. The local runner defaults to Insiders and accepts `VSCODE_VERSION=stable`.
 
 #### Live API Tests
 Tests under `tests/e2e/` that exercise a real provider (`sendRequest`) are skipped
