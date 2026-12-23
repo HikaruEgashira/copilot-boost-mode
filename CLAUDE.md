@@ -57,12 +57,12 @@ The command needs only Git and Perl, and it reads the index, so no commit is req
 ### Core Components
 
 **Extension Entry Point (`src/extension.ts`)**
-- Activates extension and registers chat providers
+- Activates the extension and registers the `boost` chat provider
 - Handles API key management via VS Code secrets
 - Registers commands for testing language models
 
 **Provider System (`src/providers/`)**
-- Each provider implements the `vscode.ChatProvider` interface
+- `boost` routes responses and token counts to an internal provider by `model.id`
 - Uses Vercel AI SDK with provider-specific adapters
 - Supports streaming responses, tool calling, and cancellation
 - Common utilities in `util.ts` for message conversion
