@@ -175,10 +175,8 @@ bun run compile     # Build verification
 
 ## Test Data and Fixtures
 
-Test fixtures are located in `tests/fixtures/`:
-- Sample configurations
-- Mock API responses
-- Test messages and conversations
+`tests/mocks/` contains the AI SDK and VS Code mocks. Shared provider test helpers live in
+`tests/utils/provider-test-base.ts`. Individual tests define their own sample inputs.
 
 ## Debugging Tests
 
