@@ -31,8 +31,6 @@ vscode.lm.registerLanguageModelChatProvider("boost", {
 
 - VS Code 1.104以降が必要
 
-## 実装の単純さ
+## モデルの振り分け
 
-各プロバイダーはVercel AI SDKでラップされ、VS CodeのLanguageModelChatProviderインターフェースを実装するだけ。
-
-技術的にはシンプルなプロキシ実装です。
+`src/extension.ts` は `boost` を1つだけ登録します。応答の生成とトークン数の計算は、選択した `model.id` に対応する内部プロバイダーに委譲します。
