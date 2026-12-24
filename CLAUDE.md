@@ -16,8 +16,11 @@ bun run compile
 # Run tests with coverage
 bun test
 
-# Lint and format code
+# Check lint and format (CI runs this)
 bun run lint
+
+# Fix lint and format
+bun run lint:fix
 
 # Package extension
 vsce package

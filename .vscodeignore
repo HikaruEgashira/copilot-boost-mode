@@ -1,12 +1,7 @@
-.vscode/**
-.vscode-test/**
-node_modules/**
-src/**
-.gitignore
-.yarnrc
-webpack.config.js
-vsc-extension-quickstart.md
-**/tsconfig.json
-**/.eslintrc.json
-**/*.map
-**/*.ts
+# Ship only what the installed extension reads: the bundle, its manifest and the listing files.
+**
+!package.json
+!README.md
+!LICENSE
+!logo.png
+!out/extension.js
