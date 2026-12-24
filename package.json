@@ -127,8 +127,8 @@
     "compile": "tsc && vite build",
     "watch": "vite build --watch",
     "pretest": "bun run compile && bun run lint",
-    "lint": "npx @biomejs/biome check --write ./src",
-    "lint:check": "npx @biomejs/biome check ./src",
+    "lint": "npx @biomejs/biome check ./src",
+    "lint:fix": "npx @biomejs/biome check --write ./src",
     "typecheck": "tsc --noEmit",
     "test": "bun test --isolate ./tests/unit ./tests/integration",
     "test:unit": "bun test --isolate tests/unit",
@@ -138,10 +138,10 @@
     "compile:tests": "tsc -p tsconfig.test.json",
     "test:vscode": "bun run compile:tests && node out/tests/e2e/runTest.js",
     "test:all": "bun run test:unit && bun run test:integration",
-    "quality-check": "bun run lint:check && bun run typecheck && bun run test:all",
+    "quality-check": "bun run lint && bun run typecheck && bun run test:all",
     "pre-commit": "bun run quality-check",
     "update-proposed-api": "npx vscode-dts dev",
-    "package": "bunx --bun vsce package",
+    "package": "bunx --bun vsce package --no-dependencies",
     "local": "VERSION=$(node -p \"require('./package.json').version\") && code-insiders --install-extension ./copilot-boost-mode-$VERSION.vsix --force"
   },
   "devDependencies": {

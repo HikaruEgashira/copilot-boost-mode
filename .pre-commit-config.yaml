@@ -18,7 +18,7 @@ repos:
     hooks:
       - id: quality-check
         name: Quality Check
-        entry: bun run lint:check && bun run typecheck
+        entry: bun run lint && bun run typecheck
         language: system
         files: \.(ts|js|json)$
         pass_filenames: false

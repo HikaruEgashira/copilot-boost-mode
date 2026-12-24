@@ -29,4 +29,28 @@ describe("CI configuration", () => {
     expect(pkg.scripts["test:vscode"]).toContain("out/tests/e2e/runTest.js");
     expect(pkg.scripts["compile:tests"]).toContain("tsconfig.test.json");
   });
+
+  test("the lint script that CI runs reports problems instead of fixing them", () => {
+    const pkg = JSON.parse(read("package.json"));
+    expect(pkg.scripts.lint).toContain("biome check");
+    expect(pkg.scripts.lint).not.toContain("--write");
+    for (const workflow of ["test.yml", "vscode-test.yml"]) {
+      expect(read(`.github/workflows/${workflow}`)).toContain("run: bun run lint\n");
+    }
+  });
+
+  test("the package holds the bundle, not node_modules", () => {
+    const pkg = JSON.parse(read("package.json"));
+    expect(pkg.scripts.package).toContain("--no-dependencies");
+    const rules = read(".vscodeignore")
+      .split("\n")
+      .filter((line) => line && !line.startsWith("#"));
+    expect(rules[0]).toBe("**");
+    expect(rules).toContain(`!${pkg.main.replace("./", "")}`);
+    expect(rules.some((rule) => rule.startsWith("!node_modules"))).toBe(false);
+  });
+
+  test("the bundle does not carry the build machine's environment", () => {
+    expect(read("vite.config.mts")).not.toContain("process.env");
+  });
 });
